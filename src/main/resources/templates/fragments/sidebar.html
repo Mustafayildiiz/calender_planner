@@ -42,71 +42,69 @@
     </a>
   </div>
 
-</aside>
-
-<!-- Category Events Modal -->
-<div class="modal fade" id="categoryEventsModal" tabindex="-1" aria-labelledby="categoryEventsModalLabel" aria-hidden="true">
-  <div class="modal-dialog">
-    <div class="modal-content" style="background: var(--clr-surface); color: var(--clr-text);">
-      <div class="modal-header" style="border-bottom: 1px solid var(--clr-border);">
-        <h5 class="modal-title" id="categoryEventsModalLabel">Kategori Etkinlikleri</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-      </div>
-      <div class="modal-body" id="categoryEventsModalBody">
-        <!-- Events will be populated here -->
+  <!-- Category Events Modal -->
+  <div class="modal fade" id="categoryEventsModal" tabindex="-1" aria-labelledby="categoryEventsModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content" style="background: var(--clr-surface); color: var(--clr-text);">
+        <div class="modal-header" style="border-bottom: 1px solid var(--clr-border);">
+          <h5 class="modal-title" id="categoryEventsModalLabel">Kategori Etkinlikleri</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body" id="categoryEventsModalBody">
+          <!-- Events will be populated here -->
+        </div>
       </div>
     </div>
   </div>
-</div>
 
-<script>
-window.showCategoryEvents = function(categoryId, categoryName) {
-    document.getElementById('categoryEventsModalLabel').textContent = categoryName + ' Etkinlikleri';
-    const modalBody = document.getElementById('categoryEventsModalBody');
-    modalBody.innerHTML = '<div class="text-center"><div class="spinner-border text-primary" role="status"></div></div>';
-    
-    const modal = new bootstrap.Modal(document.getElementById('categoryEventsModal'));
-    modal.show();
+  <script>
+  window.showCategoryEvents = function(categoryId, categoryName) {
+      document.getElementById('categoryEventsModalLabel').textContent = categoryName + ' Etkinlikleri';
+      const modalBody = document.getElementById('categoryEventsModalBody');
+      modalBody.innerHTML = '<div class="text-center"><div class="spinner-border text-primary" role="status"></div></div>';
+      
+      const modal = new bootstrap.Modal(document.getElementById('categoryEventsModal'));
+      modal.show();
 
-    fetch('/events/api/list')
-        .then(response => response.json())
-        .then(events => {
-            const categoryEvents = events.filter(e => {
-                const props = e.extendedProps || {};
-                return props.categoryId === categoryId || props.categoryName === categoryName;
-            });
-            
-            if (categoryEvents.length === 0) {
-                modalBody.innerHTML = '<p class="text-muted">Bu kategoriye ait etkinlik bulunmamaktadır.</p>';
-                return;
-            }
+      fetch('/events/api/list')
+          .then(response => response.json())
+          .then(events => {
+              const categoryEvents = events.filter(e => {
+                  const props = e.extendedProps || {};
+                  return props.categoryId === categoryId || props.categoryName === categoryName;
+              });
+              
+              if (categoryEvents.length === 0) {
+                  modalBody.innerHTML = '<p class="text-muted">Bu kategoriye ait etkinlik bulunmamaktadır.</p>';
+                  return;
+              }
 
-            // Sort by start date
-            categoryEvents.sort((a, b) => new Date(a.start) - new Date(b.start));
+              // Sort by start date
+              categoryEvents.sort((a, b) => new Date(a.start) - new Date(b.start));
 
-            let html = '<div class="list-group list-group-flush">';
-            categoryEvents.forEach(e => {
-                const startDate = new Date(e.start).toLocaleString('tr-TR', {
-                    year: 'numeric', month: 'short', day: 'numeric', 
-                    hour: '2-digit', minute:'2-digit'
-                });
-                html += `
-                    <a href="/events/${e.id}" class="list-group-item list-group-item-action" style="background: transparent; border-color: var(--clr-border); color: var(--clr-text);">
-                        <div class="d-flex w-100 justify-content-between">
-                            <h6 class="mb-1 fw-bold">${e.title}</h6>
-                        </div>
-                        <small style="color: var(--clr-muted);">${startDate}</small>
-                    </a>
-                `;
-            });
-            html += '</div>';
-            modalBody.innerHTML = html;
-        })
-        .catch(err => {
-            modalBody.innerHTML = '<p class="text-danger">Etkinlikler yüklenirken bir hata oluştu.</p>';
-        });
-};
-</script>
-
+              let html = '<div class="list-group list-group-flush">';
+              categoryEvents.forEach(e => {
+                  const startDate = new Date(e.start).toLocaleString('tr-TR', {
+                      year: 'numeric', month: 'short', day: 'numeric', 
+                      hour: '2-digit', minute:'2-digit'
+                  });
+                  html += `
+                      <a href="/events/${e.id}" class="list-group-item list-group-item-action" style="background: transparent; border-color: var(--clr-border); color: var(--clr-text);">
+                          <div class="d-flex w-100 justify-content-between">
+                              <h6 class="mb-1 fw-bold">${e.title}</h6>
+                          </div>
+                          <small style="color: var(--clr-muted);">${startDate}</small>
+                      </a>
+                  `;
+              });
+              html += '</div>';
+              modalBody.innerHTML = html;
+          })
+          .catch(err => {
+              modalBody.innerHTML = '<p class="text-danger">Etkinlikler yüklenirken bir hata oluştu.</p>';
+          });
+  };
+  </script>
+</aside>
 </body>
 </html>

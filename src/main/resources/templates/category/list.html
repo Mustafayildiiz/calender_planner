@@ -51,7 +51,9 @@
                 </tr>
               </thead>
               <tbody>
-                <tr th:each="cat : ${categories}" th:id="'cat-row-' + ${cat.id}">
+                <tr th:each="cat : ${categories}" th:id="'cat-row-' + ${cat.id}"
+                    style="cursor:pointer;"
+                    th:onclick="window.showCategoryEvents([[${cat.id}]], [[${cat.name}]])">
                   <td>
                     <span class="color-square" th:style="'background-color:' + ${cat.color}"></span>
                     <small style="color:var(--clr-muted); margin-left:4px;" th:text="${cat.color}"></small>
@@ -65,8 +67,10 @@
                     <div class="d-flex gap-2 justify-content-end">
                       <a th:href="@{/categories/{id}/edit(id=${cat.id})}"
                          class="btn btn-outline-primary btn-sm"
+                         onclick="event.stopPropagation()"
                          th:id="'btn-edit-cat-' + ${cat.id}">✏ Duzenle</a>
                       <form th:action="@{/categories/{id}/delete(id=${cat.id})}" method="post"
+                            onclick="event.stopPropagation()"
                             onsubmit="return confirm('Bu kategoriyi silmek istediginizden emin misiniz?')"
                             class="d-inline">
                         <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
