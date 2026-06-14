@@ -1,15 +1,35 @@
-# ── Aşama 1: Build ──────────────────────────────────────────
+# ── Aşama 1: Maven Build ────────────────────────────
 FROM maven:3.9-eclipse-temurin-17 AS builder
-WORKDIR /app
+WORKDIR /build
 COPY pom.xml .
-# Bagimliliklar once cek (layer cache icin)
+# Bagimlilikları once cek (layer cache icin)
 RUN mvn dependency:go-offline -B
 COPY src ./src
 RUN mvn clean package -DskipTests
+# Sonuc: /build/target/takvimapp.war
 
-# ── Aşama 2: Runtime ────────────────────────────────────────
+# ── Aşama 2: GlassFish Runtime ──────────────────────
 FROM eclipse-temurin:17-jre-alpine
-WORKDIR /app
-COPY --from=builder /app/target/*.jar app.jar
-EXPOSE 8080
-ENTRYPOINT ["java", "-jar", "app.jar"]
+WORKDIR /opt
+
+# GlassFish 7'yi indir ve kur
+ARG GF_VERSION=7.0.14
+RUN apk add --no-cache curl unzip && \
+    curl -fL "https://github.com/eclipse-ee4j/glassfish/releases/download/${GF_VERSION}/glassfish-${GF_VERSION}.zip" \
+         -o glassfish.zip && \
+    unzip -q glassfish.zip && \
+    rm glassfish.zip && \
+    mv glassfish7 glassfish
+
+ENV GLASSFISH_HOME=/opt/glassfish
+ENV PATH="$GLASSFISH_HOME/bin:$PATH"
+
+# WAR'i GlassFish autodeploy klasorune kopyala
+COPY --from=builder /build/target/takvimapp.war \
+     $GLASSFISH_HOME/glassfish/domains/domain1/autodeploy/ROOT.war
+
+# Admin port: 4848, HTTP port: 8080
+EXPOSE 8080 4848
+
+# GlassFish'i foreground'da baslat
+CMD ["asadmin", "start-domain", "--verbose", "domain1"]

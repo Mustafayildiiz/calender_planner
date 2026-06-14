@@ -42,6 +42,9 @@ public class SecurityConfig {
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
             .authenticationProvider(authenticationProvider())
+            .csrf(csrf -> csrf
+                .ignoringRequestMatchers("/events/api/**")  // FullCalendar JSON feed CSRF'den muaf
+            )
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers("/register", "/login", "/css/**", "/js/**", "/images/**").permitAll()
                 .anyRequest().authenticated()

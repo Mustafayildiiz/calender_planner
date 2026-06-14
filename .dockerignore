@@ -4,6 +4,7 @@ target/
 *.md
 .idea/
 *.iml
-.mvn/
+.vscode/
 mvnw
 mvnw.cmd
+src/test/
