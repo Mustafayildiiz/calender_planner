@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Giris Yap — TakvimApp</title>
+    <meta name="description" content="TakvimApp - Takvim ve planlama uygulamasina giris yapin." />
+    <link rel="stylesheet" th:href="@{/css/app.css}" />
+</head>
+<body>
+<div class="auth-page">
+    <div class="auth-card fade-in-up">
+
+        <!-- Brand -->
+        <div class="auth-brand">
+            <div class="auth-brand-icon">📅</div>
+            <h1 class="auth-title">TakvimApp</h1>
+            <p class="auth-subtitle">Hesabiniza giris yapin</p>
+        </div>
+
+        <!-- Alerts -->
+        <div th:if="${param.error}" class="alert alert-danger" id="alert-error">
+            <span>⚠</span>
+            <span>Kullanici adi veya sifre hatali.</span>
+        </div>
+        <div th:if="${param.logout}" class="alert alert-success" id="alert-logout">
+            <span>✓</span>
+            <span>Basariyla cikis yaptiniz.</span>
+        </div>
+        <div th:if="${param.registered}" class="alert alert-success" id="alert-registered">
+            <span>✓</span>
+            <span>Kayit basarili. Giris yapabilirsiniz.</span>
+        </div>
+
+        <!-- Login Form -->
+        <form th:action="@{/login}" method="post" id="login-form">
+            <div class="form-group">
+                <label class="form-label" for="login-username">Kullanici Adi</label>
+                <input type="text"
+                       id="login-username"
+                       name="username"
+                       class="form-control"
+                       placeholder="Kullanici adinizi girin"
+                       autocomplete="username"
+                       required />
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="login-password">Sifre</label>
+                <input type="password"
+                       id="login-password"
+                       name="password"
+                       class="form-control"
+                       placeholder="Sifrenizi girin"
+                       autocomplete="current-password"
+                       required />
+            </div>
+
+            <button type="submit" class="btn btn-primary" id="btn-login"
+                    style="width:100%; justify-content:center; margin-top:0.5rem;">
+                Giris Yap
+            </button>
+        </form>
+
+        <hr class="auth-divider" />
+
+        <p style="text-align:center; font-size:0.875rem; color:var(--text-muted);">
+            Hesabiniz yok mu?
+            <a href="/register" class="auth-link" id="link-register">Kayit Ol</a>
+        </p>
+
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+<nav th:fragment="navbar" class="app-navbar">
+    <!-- Brand -->
+    <a href="/calendar" class="brand">
+        <div class="brand-icon">📅</div>
+        <span>TakvimApp</span>
+    </a>
+
+    <div class="nav-spacer"></div>
+
+    <!-- Nav Links -->
+    <div class="nav-user">
+        <div class="user-avatar" sec:authentication="name" id="user-avatar-initial">
+            <!-- JS ile ilk harf eklenecek -->
+        </div>
+        <span class="user-name" sec:authentication="name" id="navbar-username"></span>
+
+        <form th:action="@{/logout}" method="post" style="display:inline;">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+            <button type="submit" class="btn-logout" id="btn-logout">
+                <span>⬡</span> Cikis
+            </button>
+        </form>
+    </div>
+</nav>
+
+<script>
+    // Avatar ilk harfini ayarla
+    document.addEventListener('DOMContentLoaded', function() {
+        const nameEl = document.getElementById('navbar-username');
+        const avatarEl = document.getElementById('user-avatar-initial');
+        if (nameEl && avatarEl) {
+            const name = nameEl.textContent.trim();
+            avatarEl.textContent = name.charAt(0).toUpperCase();
+        }
+    });
+</script>
+</body>
+</html>

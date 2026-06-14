@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kayit Ol — TakvimApp</title>
+    <meta name="description" content="TakvimApp - Yeni hesap olusturun." />
+    <link rel="stylesheet" th:href="@{/css/app.css}" />
+</head>
+<body>
+<div class="auth-page">
+    <div class="auth-card fade-in-up" style="max-width: 480px;">
+
+        <!-- Brand -->
+        <div class="auth-brand">
+            <div class="auth-brand-icon">📅</div>
+            <h1 class="auth-title">Kayit Ol</h1>
+            <p class="auth-subtitle">TakvimApp'e ucretsiz kayit olun</p>
+        </div>
+
+        <!-- Error Mesaji (servis hatasi) -->
+        <div th:if="${errorMessage}" class="alert alert-danger" id="alert-error">
+            <span>⚠</span>
+            <span th:text="${errorMessage}"></span>
+        </div>
+
+        <!-- Register Form -->
+        <form th:action="@{/register}" method="post"
+              th:object="${registerRequest}" id="register-form">
+
+            <div class="form-group">
+                <label class="form-label" for="reg-fullName">Ad Soyad</label>
+                <input type="text"
+                       id="reg-fullName"
+                       th:field="*{fullName}"
+                       class="form-control"
+                       th:classappend="${#fields.hasErrors('fullName')} ? 'is-invalid'"
+                       placeholder="Adinizi ve soyadinizi girin" />
+                <span class="field-error" th:if="${#fields.hasErrors('fullName')}"
+                      th:errors="*{fullName}"></span>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="reg-username">Kullanici Adi</label>
+                <input type="text"
+                       id="reg-username"
+                       th:field="*{username}"
+                       class="form-control"
+                       th:classappend="${#fields.hasErrors('username')} ? 'is-invalid'"
+                       placeholder="Kullanici adinizi seçin" />
+                <span class="field-error" th:if="${#fields.hasErrors('username')}"
+                      th:errors="*{username}"></span>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="reg-email">E-posta</label>
+                <input type="email"
+                       id="reg-email"
+                       th:field="*{email}"
+                       class="form-control"
+                       th:classappend="${#fields.hasErrors('email')} ? 'is-invalid'"
+                       placeholder="ornek@eposta.com" />
+                <span class="field-error" th:if="${#fields.hasErrors('email')}"
+                      th:errors="*{email}"></span>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="reg-password">Sifre</label>
+                <input type="password"
+                       id="reg-password"
+                       th:field="*{password}"
+                       class="form-control"
+                       th:classappend="${#fields.hasErrors('password')} ? 'is-invalid'"
+                       placeholder="En az 6 karakter" />
+                <span class="field-error" th:if="${#fields.hasErrors('password')}"
+                      th:errors="*{password}"></span>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="reg-confirmPassword">Sifre Tekrari</label>
+                <input type="password"
+                       id="reg-confirmPassword"
+                       th:field="*{confirmPassword}"
+                       class="form-control"
+                       th:classappend="${#fields.hasErrors('confirmPassword')} ? 'is-invalid'"
+                       placeholder="Sifrenizi tekrar girin" />
+                <span class="field-error" th:if="${#fields.hasErrors('confirmPassword')}"
+                      th:errors="*{confirmPassword}"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary" id="btn-register"
+                    style="width:100%; justify-content:center; margin-top:0.5rem;">
+                Kayit Ol
+            </button>
+        </form>
+
+        <hr class="auth-divider" />
+
+        <p style="text-align:center; font-size:0.875rem; color:var(--text-muted);">
+            Zaten hesabiniz var mi?
+            <a href="/login" class="auth-link" id="link-login">Giris Yap</a>
+        </p>
+
+    </div>
+</div>
+</body>
+</html>

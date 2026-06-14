@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title th:text="${isEdit} ? 'Etkinligi Duzenle — TakvimApp' : 'Yeni Etkinlik — TakvimApp'">Etkinlik</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}" />
+</head>
+<body>
+
+<!-- Navbar -->
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<div class="app-layout">
+    <!-- Sidebar -->
+    <div th:replace="~{fragments/sidebar :: sidebar}"></div>
+
+    <main class="app-main">
+        <div class="form-card fade-in-up">
+
+            <!-- Sayfa Basligi -->
+            <div class="page-header">
+                <h1 class="page-title"
+                    th:text="${isEdit} ? '✏ Etkinligi Duzenle' : '＋ Yeni Etkinlik'">Etkinlik</h1>
+                <a href="/calendar" class="btn btn-secondary" id="btn-cancel-event">İptal</a>
+            </div>
+
+            <!-- Form -->
+            <div class="card">
+                <form th:action="${isEdit} ? @{/events/{id}/edit(id=${eventId})} : @{/events}"
+                      method="post"
+                      th:object="${eventRequest}"
+                      id="event-form">
+
+                    <!-- Baslik -->
+                    <div class="form-group">
+                        <label class="form-label" for="event-title">Etkinlik Basligi *</label>
+                        <input type="text"
+                               id="event-title"
+                               th:field="*{title}"
+                               class="form-control"
+                               placeholder="Etkinlik basligini girin"
+                               required />
+                        <span class="field-error" th:if="${#fields.hasErrors('title')}"
+                              th:errors="*{title}"></span>
+                    </div>
+
+                    <!-- Aciklama -->
+                    <div class="form-group">
+                        <label class="form-label" for="event-description">Aciklama</label>
+                        <textarea id="event-description"
+                                  th:field="*{description}"
+                                  class="form-control"
+                                  placeholder="Etkinlik hakkinda bilgi girin (isteğe bağlı)"></textarea>
+                    </div>
+
+                    <!-- Tarih Satiri -->
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+                        <div class="form-group">
+                            <label class="form-label" for="event-start">Baslangic Tarihi *</label>
+                            <input type="datetime-local"
+                                   id="event-start"
+                                   th:field="*{startDatetime}"
+                                   class="form-control"
+                                   required />
+                            <span class="field-error" th:if="${#fields.hasErrors('startDatetime')}"
+                                  th:errors="*{startDatetime}"></span>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="event-end">Bitis Tarihi *</label>
+                            <input type="datetime-local"
+                                   id="event-end"
+                                   th:field="*{endDatetime}"
+                                   class="form-control"
+                                   required />
+                            <span class="field-error" th:if="${#fields.hasErrors('endDatetime')}"
+                                  th:errors="*{endDatetime}"></span>
+                        </div>
+                    </div>
+
+                    <!-- Konum -->
+                    <div class="form-group">
+                        <label class="form-label" for="event-location">Konum</label>
+                        <input type="text"
+                               id="event-location"
+                               th:field="*{location}"
+                               class="form-control"
+                               placeholder="Etkinlik konumu (isteğe bağlı)" />
+                    </div>
+
+                    <!-- Kategori -->
+                    <div class="form-group">
+                        <label class="form-label" for="event-category">Kategori</label>
+                        <select id="event-category"
+                                th:field="*{categoryId}"
+                                class="form-select">
+                            <option value="">-- Kategori Seçin (isteğe bağlı) --</option>
+                            <option th:each="cat : ${categories}"
+                                    th:value="${cat.id}"
+                                    th:text="${cat.name}"
+                                    th:selected="${eventRequest.categoryId != null and eventRequest.categoryId == cat.id}">
+                            </option>
+                        </select>
+                    </div>
+
+                    <!-- Tum Gun -->
+                    <div class="form-group">
+                        <label class="form-check">
+                            <input type="checkbox"
+                                   id="event-allday"
+                                   th:field="*{allDay}"
+                                   class="form-check-input" />
+                            <span class="form-check-label">Tum gun etkinligi</span>
+                        </label>
+                    </div>
+
+                    <!-- Butonlar -->
+                    <div style="display:flex; gap:0.75rem; margin-top:1rem;">
+                        <button type="submit" class="btn btn-primary" id="btn-save-event">
+                            <span th:text="${isEdit} ? '✓ Guncelle' : '＋ Kaydet'">Kaydet</span>
+                        </button>
+                        <a href="/calendar" class="btn btn-secondary">İptal</a>
+                    </div>
+
+                </form>
+            </div>
+
+        </div>
+    </main>
+</div>
+
+</body>
+</html>

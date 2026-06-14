@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sunucu Hatasi — TakvimApp</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}" />
+</head>
+<body>
+<div class="error-page">
+    <div class="error-code">500</div>
+    <h1 style="font-size:1.4rem; font-weight:600; color:var(--text-primary); margin-top:0.5rem;">
+        Sunucu Hatasi
+    </h1>
+    <p class="error-message">
+        Beklenmedik bir hata olustu. Lutfen daha sonra tekrar deneyin.
+    </p>
+    <a href="/calendar" class="btn btn-primary">← Takvime Don</a>
+</div>
+</body>
+</html>

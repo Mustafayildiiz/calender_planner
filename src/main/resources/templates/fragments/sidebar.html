@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<aside th:fragment="sidebar" class="app-sidebar">
+
+    <!-- Yeni Etkinlik Butonu -->
+    <a href="/events/new" class="btn-new-event" id="btn-new-event">
+        <span>＋</span> Yeni Etkinlik
+    </a>
+
+    <!-- Navigasyon -->
+    <div>
+        <div class="sidebar-section-title">Navigasyon</div>
+        <a href="/calendar" class="sidebar-nav-item" id="sidebar-nav-calendar">
+            <span class="icon">🗓</span> Takvim
+        </a>
+        <a href="/categories" class="sidebar-nav-item" id="sidebar-nav-categories">
+            <span class="icon">🏷</span> Kategoriler
+        </a>
+    </div>
+
+    <!-- Kategori Filtreleri -->
+    <div th:if="${categories != null and !#lists.isEmpty(categories)}">
+        <div class="sidebar-section-title">Kategoriler</div>
+        <div th:each="category : ${categories}" class="category-filter-item">
+            <input type="checkbox"
+                   class="category-filter-checkbox"
+                   th:id="'cat-filter-' + ${category.id}"
+                   th:data-category="${category.name}"
+                   checked />
+            <span class="category-color-dot"
+                  th:style="'background-color:' + ${category.color}"></span>
+            <label class="category-filter-label"
+                   th:for="'cat-filter-' + ${category.id}"
+                   th:text="${category.name}">Kategori</label>
+        </div>
+    </div>
+
+    <div th:if="${categories == null or #lists.isEmpty(categories)}" class="sidebar-section-title">
+        Henuz kategori yok
+    </div>
+
+</aside>
+</body>
+</html>

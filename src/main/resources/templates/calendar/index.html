@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Takvim — TakvimApp</title>
+    <meta name="description" content="TakvimApp - Etkinliklerinizi yonetin, takvim gorunununde planlama yapin." />
+    <link rel="stylesheet" th:href="@{/css/app.css}" />
+    <!-- FullCalendar CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.js"></script>
+</head>
+<body>
+
+<!-- Navbar -->
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<div class="app-layout">
+    <!-- Sidebar -->
+    <div th:replace="~{fragments/sidebar :: sidebar}"></div>
+
+    <!-- Ana Icerik -->
+    <main class="app-main">
+
+        <!-- Flash Mesajlari -->
+        <div th:if="${errorMessage}" class="alert alert-danger fade-in-up" id="alert-error">
+            <span>⚠</span>
+            <span th:text="${errorMessage}"></span>
+        </div>
+
+        <!-- Takvim Container -->
+        <div class="card fade-in-up">
+            <div id="calendarLoader" style="display:none; align-items:center; justify-content:center; padding:1rem; color:var(--text-muted);">
+                <span>Yukluyor...</span>
+            </div>
+            <div id="calendar"></div>
+        </div>
+
+    </main>
+</div>
+
+<script th:src="@{/js/calendar-init.js}"></script>
+</body>
+</html>
