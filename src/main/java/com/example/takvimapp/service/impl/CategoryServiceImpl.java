@@ -80,6 +80,10 @@ public class CategoryServiceImpl implements CategoryService {
         Category category = categoryRepository.findByIdAndUser_Username(id, username)
                 .orElseThrow(() -> new ResourceNotFoundException("Kategori bulunamadi: " + id));
 
+        if (category.getEvents() != null && !category.getEvents().isEmpty()) {
+            throw new BusinessException("Bu kategoriye ait etkinlikler bulundugu icin silinemiyor. Lutfen once ilgili etkinliklerin kategorisini degistirin veya silin.");
+        }
+
         categoryRepository.delete(category);
     }
 
