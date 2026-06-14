@@ -15,7 +15,7 @@ WORKDIR /opt
 # GlassFish 7'yi indir ve kur
 ARG GF_VERSION=7.0.14
 RUN apk add --no-cache curl unzip && \
-    curl -fL "https://github.com/eclipse-ee4j/glassfish/releases/download/${GF_VERSION}/glassfish-${GF_VERSION}.zip" \
+    curl -fL --retry 5 --retry-connrefused --retry-delay 2 "https://github.com/eclipse-ee4j/glassfish/releases/download/${GF_VERSION}/glassfish-${GF_VERSION}.zip" \
          -o glassfish.zip && \
     unzip -q glassfish.zip && \
     rm glassfish.zip && \
