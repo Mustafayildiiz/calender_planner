@@ -28,6 +28,19 @@ ENV PATH="$GLASSFISH_HOME/bin:$PATH"
 COPY --from=builder /build/target/takvimapp.war \
      $GLASSFISH_HOME/glassfish/domains/domain1/autodeploy/ROOT.war
 
+# GlassFish varsayilan karsilama sayfasini sil (uygulamamiz /'da acilabilsin diye)
+RUN rm -f $GLASSFISH_HOME/glassfish/domains/domain1/docroot/index.html
+
+# Admin Console'a Docker disindan erisim icin Secure Admin'i aktiflestir ve sifreyi 'admin' yap
+RUN asadmin start-domain domain1 && \
+    echo "AS_ADMIN_PASSWORD=" > /tmp/pwd.txt && \
+    echo "AS_ADMIN_NEWPASSWORD=admin" >> /tmp/pwd.txt && \
+    asadmin --user admin --passwordfile /tmp/pwd.txt change-admin-password && \
+    echo "AS_ADMIN_PASSWORD=admin" > /tmp/pwd.txt && \
+    asadmin --user admin --passwordfile /tmp/pwd.txt enable-secure-admin && \
+    asadmin stop-domain domain1 && \
+    rm /tmp/pwd.txt
+
 # Admin port: 4848, HTTP port: 8080
 EXPOSE 8080 4848
 
