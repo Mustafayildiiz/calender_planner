@@ -23,6 +23,7 @@ RUN apk add --no-cache curl unzip && \
 
 ENV GLASSFISH_HOME=/opt/glassfish
 ENV PATH="$GLASSFISH_HOME/bin:$PATH"
+ENV JAVA_TOOL_OPTIONS="-Dfile.encoding=UTF-8"
 
 # WAR'i GlassFish autodeploy klasorune kopyala
 COPY --from=builder /build/target/takvimapp.war \

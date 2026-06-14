@@ -15,8 +15,11 @@ document.addEventListener('DOMContentLoaded', function () {
         eventClick: function (info) {
             window.location.href = '/events/' + info.event.id;
         },
-        dateClick: function (info) {
-            window.location.href = '/events/new?date=' + info.dateStr;
+        selectable: true,
+        select: function (info) {
+            let start = info.startStr;
+            let end = info.endStr;
+            window.location.href = '/events/new?start=' + encodeURIComponent(start) + '&end=' + encodeURIComponent(end);
         },
         eventMouseEnter: function (info) {
             info.el.style.opacity = '0.85';

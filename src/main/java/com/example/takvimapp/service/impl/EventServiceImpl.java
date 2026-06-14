@@ -69,6 +69,17 @@ public class EventServiceImpl implements EventService {
             event.setCategory(category);
         }
 
+        if (request.getReminderMinutesBefore() != null) {
+            com.example.takvimapp.entity.Reminder reminder = com.example.takvimapp.entity.Reminder.builder()
+                    .event(event)
+                    .remindBeforeMinutes(request.getReminderMinutesBefore())
+                    .reminderType(com.example.takvimapp.entity.Reminder.ReminderType.IN_APP)
+                    .isSent(false)
+                    .createdAt(LocalDateTime.now())
+                    .build();
+            event.getReminders().add(reminder);
+        }
+
         eventRepository.save(event);
         return EventMapper.toResponse(event);
     }
@@ -94,6 +105,20 @@ public class EventServiceImpl implements EventService {
             event.setCategory(category);
         } else {
             event.setCategory(null);
+        }
+
+        if (request.getReminderMinutesBefore() != null) {
+            event.getReminders().clear();
+            com.example.takvimapp.entity.Reminder reminder = com.example.takvimapp.entity.Reminder.builder()
+                    .event(event)
+                    .remindBeforeMinutes(request.getReminderMinutesBefore())
+                    .reminderType(com.example.takvimapp.entity.Reminder.ReminderType.IN_APP)
+                    .isSent(false)
+                    .createdAt(LocalDateTime.now())
+                    .build();
+            event.getReminders().add(reminder);
+        } else {
+            event.getReminders().clear();
         }
 
         eventRepository.save(event);

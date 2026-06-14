@@ -6,6 +6,7 @@ services:
     image: mysql:8.0
     container_name: takvimapp-db
     restart: unless-stopped
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
     environment:
       MYSQL_ROOT_PASSWORD: root
       MYSQL_DATABASE: takvimapp
@@ -27,7 +28,7 @@ services:
       - "8080:8080"
       - "4848:4848"       # GlassFish Admin Console (opsiyonel)
     environment:
-      DB_URL: "jdbc:mysql://db:3306/takvimapp?useSSL=false&serverTimezone=Europe/Istanbul&allowPublicKeyRetrieval=true"
+      DB_URL: "jdbc:mysql://db:3306/takvimapp?useSSL=false&serverTimezone=Europe/Istanbul&allowPublicKeyRetrieval=true&characterEncoding=utf8mb4"
       DB_USERNAME: root
       DB_PASSWORD: root
     depends_on:

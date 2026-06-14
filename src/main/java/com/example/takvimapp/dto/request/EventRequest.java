@@ -28,4 +28,6 @@ public class EventRequest {
     private boolean allDay;
 
     private Long categoryId;
+
+    private Integer reminderMinutesBefore;
 }

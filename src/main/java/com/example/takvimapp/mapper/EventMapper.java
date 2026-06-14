@@ -26,12 +26,13 @@ public class EventMapper {
             response.setCategoryId(event.getCategory().getId());
         }
 
-        if (event.getReminders() != null) {
+        if (event.getReminders() != null && !event.getReminders().isEmpty()) {
             response.setReminders(
                 event.getReminders().stream()
                     .map(ReminderMapper::toResponse)
                     .collect(Collectors.toList())
             );
+            response.setReminderMinutesBefore(event.getReminders().get(0).getRemindBeforeMinutes());
         }
 
         return response;

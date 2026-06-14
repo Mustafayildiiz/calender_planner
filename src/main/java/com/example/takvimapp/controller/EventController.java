@@ -31,16 +31,32 @@ public class EventController {
     private final CategoryService categoryService;
 
     @GetMapping("/new")
-    public String showCreateForm(@RequestParam(required = false) String date,
+    public String showCreateForm(@RequestParam(required = false) String start,
+                                 @RequestParam(required = false) String end,
                                  Model model,
                                  Principal principal) {
         EventRequest eventRequest = new EventRequest();
-        if (date != null && !date.isEmpty()) {
+        
+        if (start != null && !start.isEmpty()) {
             try {
-                LocalDateTime dt = LocalDateTime.parse(date + "T09:00");
-                eventRequest.setStartDatetime(dt);
-                eventRequest.setEndDatetime(dt.plusHours(1));
+                if (start.contains("T")) {
+                    eventRequest.setStartDatetime(LocalDateTime.parse(start.substring(0, 16)));
+                } else {
+                    eventRequest.setStartDatetime(LocalDateTime.parse(start + "T09:00"));
+                }
             } catch (Exception ignored) {}
+        }
+        
+        if (end != null && !end.isEmpty()) {
+            try {
+                if (end.contains("T")) {
+                    eventRequest.setEndDatetime(LocalDateTime.parse(end.substring(0, 16)));
+                } else {
+                    eventRequest.setEndDatetime(LocalDateTime.parse(end + "T10:00"));
+                }
+            } catch (Exception ignored) {}
+        } else if (eventRequest.getStartDatetime() != null) {
+            eventRequest.setEndDatetime(eventRequest.getStartDatetime().plusHours(1));
         }
         List<CategoryResponse> categories = categoryService.findAllByCurrentUser(principal.getName());
         model.addAttribute("eventRequest", eventRequest);
@@ -83,6 +99,10 @@ public class EventController {
         request.setLocation(event.getLocation());
         request.setAllDay(event.isAllDay());
         request.setCategoryId(event.getCategoryId());
+        // Since EventResponse doesn't have reminderMinutesBefore right now, we need to add it to EventResponse first or fetch it from service.
+        // Actually I'll modify EventMapper to include it in EventResponse.
+        // For now let's assume it's added.
+        request.setReminderMinutesBefore(event.getReminderMinutesBefore());
 
         model.addAttribute("eventRequest", request);
         model.addAttribute("categories", categories);
@@ -129,7 +149,8 @@ public class EventController {
             map.put("extendedProps", Map.of(
                 "description", event.getDescription() != null ? event.getDescription() : "",
                 "location", event.getLocation() != null ? event.getLocation() : "",
-                "categoryName", event.getCategoryName() != null ? event.getCategoryName() : ""
+                "categoryName", event.getCategoryName() != null ? event.getCategoryName() : "",
+                "reminders", event.getReminders() != null ? event.getReminders() : List.of()
             ));
             return map;
         }).collect(Collectors.toList());

@@ -19,6 +19,7 @@ public class EventResponse {
     private String categoryColor;
     private Long categoryId;
     private List<ReminderResponse> reminders;
+    private Integer reminderMinutesBefore;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 }

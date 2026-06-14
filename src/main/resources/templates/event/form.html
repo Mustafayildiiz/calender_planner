@@ -24,7 +24,7 @@
         <!-- Sayfa basligi -->
         <div class="page-header">
           <h1 class="page-title"
-              th:text="${isEdit} ? '✏ Etkinligi Duzenle' : '＋ Yeni Etkinlik'">Etkinlik</h1>
+              th:text="${isEdit} ? 'Etkinliği Düzenle' : 'Yeni Etkinlik'">Etkinlik</h1>
           <a href="/calendar" class="btn btn-outline-secondary btn-sm" id="btn-cancel-event">İptal</a>
         </div>
 
@@ -98,6 +98,19 @@
                 </select>
               </div>
 
+              <!-- Hatirlatma -->
+              <div class="mb-3">
+                <label class="form-label" for="event-reminder">Hatirlatma</label>
+                <select id="event-reminder" th:field="*{reminderMinutesBefore}" class="form-select">
+                  <option value="">-- Hatirlatici Ekle (istege bagli) --</option>
+                  <option value="0">Etkinlik Vaktinde</option>
+                  <option value="10">10 Dakika Once</option>
+                  <option value="30">30 Dakika Once</option>
+                  <option value="60">1 Saat Once</option>
+                  <option value="1440">1 Gun Once</option>
+                </select>
+              </div>
+
               <!-- Tum gun -->
               <div class="mb-4">
                 <div class="form-check">
@@ -110,7 +123,7 @@
               <!-- Butonlar -->
               <div class="d-flex gap-2">
                 <button type="submit" class="btn btn-primary" id="btn-save-event"
-                        th:text="${isEdit} ? '✓ Guncelle' : '＋ Kaydet'">Kaydet</button>
+                        th:text="${isEdit} ? 'Güncelle' : 'Kaydet'">Kaydet</button>
                 <a href="/calendar" class="btn btn-outline-secondary btn-sm">İptal</a>
               </div>
 
