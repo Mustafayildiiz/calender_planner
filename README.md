@@ -107,7 +107,7 @@ src/main/webapp/WEB-INF/
 
 ## Ekran Görüntüleri
 
-> _(Projeyi tamamladıktan sonra buraya screenshot ekle)_
+> _(Projeyi tamamladıktan sonra buraya screenshot eklenecek)_
 
 ## Lisans
 
