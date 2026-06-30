@@ -22,7 +22,7 @@ public class ReminderController {
                               RedirectAttributes redirectAttributes) {
         try {
             reminderService.addReminder(request, principal.getName());
-            redirectAttributes.addFlashAttribute("successMessage", "Hatirlatici basariyla eklendi.");
+            redirectAttributes.addFlashAttribute("successMessage", "Hatırlatıcı başarıyla eklendi.");
         } catch (Exception e) {
             redirectAttributes.addFlashAttribute("errorMessage", e.getMessage());
         }
@@ -36,7 +36,7 @@ public class ReminderController {
                                  RedirectAttributes redirectAttributes) {
         try {
             reminderService.deleteReminder(id, principal.getName());
-            redirectAttributes.addFlashAttribute("successMessage", "Hatirlatici silindi.");
+            redirectAttributes.addFlashAttribute("successMessage", "Hatırlatıcı silindi.");
         } catch (Exception e) {
             redirectAttributes.addFlashAttribute("errorMessage", e.getMessage());
         }

@@ -5,4 +5,6 @@
 <glassfish-web-app error-url="">
     <context-root>/</context-root>
     <class-loader delegate="true"/>
+    <!-- Form POST ve URL parametrelerini UTF-8 ile oku (Türkçe karakter fix) -->
+    <parameter-encoding default-charset="UTF-8"/>
 </glassfish-web-app>

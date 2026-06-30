@@ -25,13 +25,13 @@ public class UserServiceImpl implements UserService {
     @Override
     public UserResponse register(RegisterRequest request) {
         if (userRepository.existsByUsername(request.getUsername())) {
-            throw new BusinessException("Bu kullanici adi zaten kullaniliyor: " + request.getUsername());
+            throw new BusinessException("Bu kullanıcı adı zaten kullanılıyor: " + request.getUsername());
         }
         if (userRepository.existsByEmail(request.getEmail())) {
-            throw new BusinessException("Bu e-posta adresi zaten kayitli: " + request.getEmail());
+            throw new BusinessException("Bu e-posta adresi zaten kayıtlı: " + request.getEmail());
         }
         if (!request.getPassword().equals(request.getConfirmPassword())) {
-            throw new BusinessException("Sifreler eslesmiyor.");
+            throw new BusinessException("Şifreler eşleşmiyor.");
         }
 
         User user = User.builder()
@@ -61,7 +61,7 @@ public class UserServiceImpl implements UserService {
     @Transactional(readOnly = true)
     public User findByUsername(String username) {
         return userRepository.findByUsername(username)
-                .orElseThrow(() -> new ResourceNotFoundException("Kullanici bulunamadi: " + username));
+                .orElseThrow(() -> new ResourceNotFoundException("Kullanıcı bulunamadı: " + username));
     }
 
     @Override

@@ -42,14 +42,14 @@ public class EventServiceImpl implements EventService {
     @Transactional(readOnly = true)
     public EventResponse findById(Long id) {
         Event event = eventRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Etkinlik bulunamadi: " + id));
+                .orElseThrow(() -> new ResourceNotFoundException("Etkinlik bulunamadı: " + id));
         return EventMapper.toResponse(event);
     }
 
     @Override
     public EventResponse save(EventRequest request, String username) {
         User user = userRepository.findByUsername(username)
-                .orElseThrow(() -> new ResourceNotFoundException("Kullanici bulunamadi: " + username));
+                .orElseThrow(() -> new ResourceNotFoundException("Kullanıcı bulunamadı: " + username));
 
         Event event = Event.builder()
                 .title(request.getTitle())
@@ -87,7 +87,7 @@ public class EventServiceImpl implements EventService {
     @Override
     public EventResponse update(Long id, EventRequest request, String username) {
         Event event = eventRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Etkinlik bulunamadi: " + id));
+                .orElseThrow(() -> new ResourceNotFoundException("Etkinlik bulunamadı: " + id));
 
         checkOwnership(event, username);
 
@@ -128,7 +128,7 @@ public class EventServiceImpl implements EventService {
     @Override
     public void delete(Long id, String username) {
         Event event = eventRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Etkinlik bulunamadi: " + id));
+                .orElseThrow(() -> new ResourceNotFoundException("Etkinlik bulunamadı: " + id));
 
         checkOwnership(event, username);
         eventRepository.delete(event);
@@ -146,7 +146,7 @@ public class EventServiceImpl implements EventService {
     private void checkOwnership(Event event, String username) {
         if (!event.getUser().getUsername().equals(username)) {
             throw new UnauthorizedAccessException(
-                    "Bu etkinlige erisim yetkiniz yok.");
+                    "Bu etkinliğe erişim yetkiniz yok.");
         }
     }
 }

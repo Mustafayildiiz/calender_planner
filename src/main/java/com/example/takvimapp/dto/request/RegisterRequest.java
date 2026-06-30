@@ -8,21 +8,21 @@ import lombok.Data;
 @Data
 public class RegisterRequest {
 
-    @NotBlank(message = "Kullanici adi zorunludur")
-    @Size(min = 3, max = 50, message = "Kullanici adi 3-50 karakter olmalidir")
+    @NotBlank(message = "Kullanıcı adı zorunludur")
+    @Size(min = 3, max = 50, message = "Kullanıcı adı 3-50 karakter olmalıdır")
     private String username;
 
     @NotBlank(message = "E-posta zorunludur")
-    @Email(message = "Gecerli bir e-posta adresi giriniz")
+    @Email(message = "Geçerli bir e-posta adresi giriniz")
     private String email;
 
     @NotBlank(message = "Ad soyad zorunludur")
     private String fullName;
 
-    @NotBlank(message = "Sifre zorunludur")
-    @Size(min = 6, message = "Sifre en az 6 karakter olmalidir")
+    @NotBlank(message = "Şifre zorunludur")
+    @Size(min = 6, message = "Şifre en az 6 karakter olmalıdır")
     private String password;
 
-    @NotBlank(message = "Sifre tekrari zorunludur")
+    @NotBlank(message = "Şifre tekrarı zorunludur")
     private String confirmPassword;
 }

@@ -28,8 +28,10 @@ public class CategoryController {
     }
 
     @GetMapping("/new")
-    public String showCreateForm(Model model) {
+    public String showCreateForm(Model model, Principal principal) {
+        List<CategoryResponse> categories = categoryService.findAllByCurrentUser(principal.getName());
         model.addAttribute("categoryRequest", new CategoryRequest());
+        model.addAttribute("categories", categories);
         model.addAttribute("isEdit", false);
         return "category/form";
     }
@@ -40,6 +42,8 @@ public class CategoryController {
                                  Model model,
                                  Principal principal) {
         if (bindingResult.hasErrors()) {
+            List<CategoryResponse> categories = categoryService.findAllByCurrentUser(principal.getName());
+            model.addAttribute("categories", categories);
             model.addAttribute("isEdit", false);
             return "category/form";
         }
@@ -50,10 +54,12 @@ public class CategoryController {
     @GetMapping("/{id}/edit")
     public String showEditForm(@PathVariable Long id, Model model, Principal principal) {
         CategoryResponse category = categoryService.findById(id, principal.getName());
+        List<CategoryResponse> categories = categoryService.findAllByCurrentUser(principal.getName());
         CategoryRequest request = new CategoryRequest();
         request.setName(category.getName());
         request.setColor(category.getColor());
         model.addAttribute("categoryRequest", request);
+        model.addAttribute("categories", categories);
         model.addAttribute("categoryId", id);
         model.addAttribute("isEdit", true);
         return "category/form";
@@ -66,6 +72,8 @@ public class CategoryController {
                                  Model model,
                                  Principal principal) {
         if (bindingResult.hasErrors()) {
+            List<CategoryResponse> categories = categoryService.findAllByCurrentUser(principal.getName());
+            model.addAttribute("categories", categories);
             model.addAttribute("categoryId", id);
             model.addAttribute("isEdit", true);
             return "category/form";

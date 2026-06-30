@@ -10,16 +10,16 @@ import java.time.LocalDateTime;
 @Data
 public class EventRequest {
 
-    @NotBlank(message = "Etkinlik basligi zorunludur")
+    @NotBlank(message = "Etkinlik başlığı zorunludur")
     private String title;
 
     private String description;
 
-    @NotNull(message = "Baslangic tarihi zorunludur")
+    @NotNull(message = "Başlangıç tarihi zorunludur")
     @DateTimeFormat(pattern = "yyyy-MM-dd'T'HH:mm")
     private LocalDateTime startDatetime;
 
-    @NotNull(message = "Bitis tarihi zorunludur")
+    @NotNull(message = "Bitiş tarihi zorunludur")
     @DateTimeFormat(pattern = "yyyy-MM-dd'T'HH:mm")
     private LocalDateTime endDatetime;
 

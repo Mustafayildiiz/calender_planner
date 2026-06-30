@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title th:text="${isEdit} ? 'Etkinligi Duzenle — TakvimApp' : 'Yeni Etkinlik — TakvimApp'">Etkinlik</title>
+  <title th:text="${isEdit} ? 'Etkinliği Düzenle — TakvimApp' : 'Yeni Etkinlik — TakvimApp'">Etkinlik</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
@@ -38,27 +38,27 @@
 
               <!-- Baslik -->
               <div class="mb-3">
-                <label class="form-label" for="event-title">Etkinlik Basligi *</label>
+                <label class="form-label" for="event-title">Etkinlik Başlığı *</label>
                 <input type="text" id="event-title" th:field="*{title}"
                        class="form-control"
                        th:classappend="${#fields.hasErrors('title')} ? ' is-invalid'"
-                       placeholder="Etkinlik basligini girin" required>
+                       placeholder="Etkinlik başlığını girin" required>
                 <div class="invalid-feedback" th:if="${#fields.hasErrors('title')}"
                      th:errors="*{title}"></div>
               </div>
 
               <!-- Aciklama -->
               <div class="mb-3">
-                <label class="form-label" for="event-description">Aciklama</label>
+                <label class="form-label" for="event-description">Açıklama</label>
                 <textarea id="event-description" th:field="*{description}"
                           class="form-control"
-                          placeholder="Etkinlik hakkinda bilgi girin (istege bagli)"></textarea>
+                          placeholder="Etkinlik hakkında bilgi girin (isteğe bağlı)"></textarea>
               </div>
 
               <!-- Tarih satirlari -->
               <div class="row g-3 mb-3">
                 <div class="col-md-6">
-                  <label class="form-label" for="event-start">Baslangic Tarihi *</label>
+                  <label class="form-label" for="event-start">Başlangıç Tarihi *</label>
                   <input type="datetime-local" id="event-start" th:field="*{startDatetime}"
                          class="form-control"
                          th:classappend="${#fields.hasErrors('startDatetime')} ? ' is-invalid'"
@@ -67,7 +67,7 @@
                        th:errors="*{startDatetime}"></div>
                 </div>
                 <div class="col-md-6">
-                  <label class="form-label" for="event-end">Bitis Tarihi *</label>
+                  <label class="form-label" for="event-end">Bitiş Tarihi *</label>
                   <input type="datetime-local" id="event-end" th:field="*{endDatetime}"
                          class="form-control"
                          th:classappend="${#fields.hasErrors('endDatetime')} ? ' is-invalid'"
@@ -82,14 +82,14 @@
                 <label class="form-label" for="event-location">Konum</label>
                 <input type="text" id="event-location" th:field="*{location}"
                        class="form-control"
-                       placeholder="Etkinlik konumu (istege bagli)">
+                       placeholder="Etkinlik konumu (isteğe bağlı)">
               </div>
 
               <!-- Kategori -->
               <div class="mb-3">
                 <label class="form-label" for="event-category">Kategori</label>
                 <select id="event-category" th:field="*{categoryId}" class="form-select">
-                  <option value="">-- Kategori Secin (istege bagli) --</option>
+                  <option value="">-- Kategori Seçin (isteğe bağlı) --</option>
                   <option th:each="cat : ${categories}"
                           th:value="${cat.id}"
                           th:text="${cat.name}"
@@ -100,14 +100,14 @@
 
               <!-- Hatirlatma -->
               <div class="mb-3">
-                <label class="form-label" for="event-reminder">Hatirlatma</label>
+                <label class="form-label" for="event-reminder">Hatırlatma</label>
                 <select id="event-reminder" th:field="*{reminderMinutesBefore}" class="form-select">
-                  <option value="">-- Hatirlatici Ekle (istege bagli) --</option>
+                  <option value="">-- Hatırlatıcı Ekle (isteğe bağlı) --</option>
                   <option value="0">Etkinlik Vaktinde</option>
-                  <option value="10">10 Dakika Once</option>
-                  <option value="30">30 Dakika Once</option>
-                  <option value="60">1 Saat Once</option>
-                  <option value="1440">1 Gun Once</option>
+                  <option value="10">10 Dakika Önce</option>
+                  <option value="30">30 Dakika Önce</option>
+                  <option value="60">1 Saat Önce</option>
+                  <option value="1440">1 Gün Önce</option>
                 </select>
               </div>
 
@@ -116,7 +116,7 @@
                 <div class="form-check">
                   <input type="checkbox" id="event-allday" th:field="*{allDay}"
                          class="form-check-input">
-                  <label class="form-check-label" for="event-allday">Tum gun etkinligi</label>
+                  <label class="form-check-label" for="event-allday">Tüm gün etkinliği</label>
                 </div>
               </div>
 

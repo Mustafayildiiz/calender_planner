@@ -41,7 +41,7 @@ public class AuthController {
 
         try {
             userService.register(request);
-            redirectAttributes.addFlashAttribute("successMessage", "Kayit basarili. Giris yapabilirsiniz.");
+            redirectAttributes.addFlashAttribute("successMessage", "Kayıt başarılı. Giriş yapabilirsiniz.");
             return "redirect:/login?registered=true";
         } catch (BusinessException e) {
             model.addAttribute("errorMessage", e.getMessage());

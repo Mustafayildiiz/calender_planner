@@ -23,7 +23,7 @@ RUN apk add --no-cache curl unzip && \
 
 ENV GLASSFISH_HOME=/opt/glassfish
 ENV PATH="$GLASSFISH_HOME/bin:$PATH"
-ENV JAVA_TOOL_OPTIONS="-Dfile.encoding=UTF-8"
+ENV JAVA_TOOL_OPTIONS="-Dfile.encoding=UTF-8 -Dsun.stdout.encoding=UTF-8 -Dsun.stderr.encoding=UTF-8 -Dserver.servlet.encoding.charset=UTF-8"
 
 # WAR'i GlassFish autodeploy klasorune kopyala
 COPY --from=builder /build/target/takvimapp.war \
@@ -33,12 +33,17 @@ COPY --from=builder /build/target/takvimapp.war \
 RUN rm -f $GLASSFISH_HOME/glassfish/domains/domain1/docroot/index.html
 
 # Admin Console'a Docker disindan erisim icin Secure Admin'i aktiflestir ve sifreyi 'admin' yap
+# Ayni zamanda HTTP listener'larin uri-encoding'ini UTF-8 yap (Türkce karakter fix)
 RUN asadmin start-domain domain1 && \
     echo "AS_ADMIN_PASSWORD=" > /tmp/pwd.txt && \
     echo "AS_ADMIN_NEWPASSWORD=admin" >> /tmp/pwd.txt && \
     asadmin --user admin --passwordfile /tmp/pwd.txt change-admin-password && \
     echo "AS_ADMIN_PASSWORD=admin" > /tmp/pwd.txt && \
     asadmin --user admin --passwordfile /tmp/pwd.txt enable-secure-admin && \
+    asadmin --user admin --passwordfile /tmp/pwd.txt \
+        set configs.config.server-config.network-config.protocols.protocol.http-listener-1.http.uri-encoding=UTF-8 && \
+    asadmin --user admin --passwordfile /tmp/pwd.txt \
+        set configs.config.server-config.network-config.protocols.protocol.http-listener-2.http.uri-encoding=UTF-8 && \
     asadmin stop-domain domain1 && \
     rm /tmp/pwd.txt
 

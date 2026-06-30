@@ -12,6 +12,13 @@ document.addEventListener('DOMContentLoaded', function () {
             right: 'dayGridMonth,timeGridWeek,timeGridDay'
         },
         events: '/events/api/list',
+        buttonText: {
+            today: 'Bugün',
+            month: 'Ay',
+            week: 'Hafta',
+            day: 'Gün',
+            list: 'Liste'
+        },
         eventClick: function (info) {
             window.location.href = '/events/' + info.event.id;
         },

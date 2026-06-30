@@ -40,7 +40,7 @@ public class CategoryServiceImpl implements CategoryService {
     @Transactional(readOnly = true)
     public CategoryResponse findById(Long id, String username) {
         Category category = categoryRepository.findByIdAndUser_Username(id, username)
-                .orElseThrow(() -> new ResourceNotFoundException("Kategori bulunamadi: " + id));
+                .orElseThrow(() -> new ResourceNotFoundException("Kategori bulunamadı: " + id));
         return CategoryMapper.toResponse(category);
     }
 
@@ -49,7 +49,7 @@ public class CategoryServiceImpl implements CategoryService {
         validateColor(request.getColor());
 
         User user = userRepository.findByUsername(username)
-                .orElseThrow(() -> new ResourceNotFoundException("Kullanici bulunamadi: " + username));
+                .orElseThrow(() -> new ResourceNotFoundException("Kullanıcı bulunamadı: " + username));
 
         Category category = Category.builder()
                 .name(request.getName())
@@ -67,7 +67,7 @@ public class CategoryServiceImpl implements CategoryService {
         validateColor(request.getColor());
 
         Category category = categoryRepository.findByIdAndUser_Username(id, username)
-                .orElseThrow(() -> new ResourceNotFoundException("Kategori bulunamadi: " + id));
+                .orElseThrow(() -> new ResourceNotFoundException("Kategori bulunamadı: " + id));
 
         category.setName(request.getName());
         category.setColor(request.getColor());
@@ -78,10 +78,10 @@ public class CategoryServiceImpl implements CategoryService {
     @Override
     public void delete(Long id, String username) {
         Category category = categoryRepository.findByIdAndUser_Username(id, username)
-                .orElseThrow(() -> new ResourceNotFoundException("Kategori bulunamadi: " + id));
+                .orElseThrow(() -> new ResourceNotFoundException("Kategori bulunamadı: " + id));
 
         if (category.getEvents() != null && !category.getEvents().isEmpty()) {
-            throw new BusinessException("Bu kategoriye ait etkinlikler bulundugu icin silinemiyor. Lutfen once ilgili etkinliklerin kategorisini degistirin veya silin.");
+            throw new BusinessException("Bu kategoriye ait etkinlikler bulunduğu için silinemiyor. Lütfen önce ilgili etkinliklerin kategorisini değiştirin veya silin.");
         }
 
         categoryRepository.delete(category);
@@ -89,7 +89,7 @@ public class CategoryServiceImpl implements CategoryService {
 
     private void validateColor(String color) {
         if (color == null || !color.startsWith("#")) {
-            throw new BusinessException("Renk kodu '#' ile baslamalidir. Ornek: #3788d8");
+            throw new BusinessException("Renk kodu '#' ile başlamalıdır. Örnek: #3788d8");
         }
     }
 }

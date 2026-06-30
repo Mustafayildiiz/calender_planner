@@ -82,7 +82,9 @@ public class EventController {
     @GetMapping("/{id}")
     public String showEventDetail(@PathVariable Long id, Model model, Principal principal) {
         EventResponse event = eventService.findById(id);
+        List<CategoryResponse> categories = categoryService.findAllByCurrentUser(principal.getName());
         model.addAttribute("event", event);
+        model.addAttribute("categories", categories);
         return "event/detail";
     }
 

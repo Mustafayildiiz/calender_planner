@@ -29,18 +29,18 @@ public class ReminderServiceImpl implements ReminderService {
     public ReminderResponse addReminder(ReminderRequest request, String username) {
         Event event = eventRepository.findById(request.getEventId())
                 .orElseThrow(() -> new ResourceNotFoundException(
-                        "Etkinlik bulunamadi: " + request.getEventId()));
+                        "Etkinlik bulunamadı: " + request.getEventId()));
 
         // Sahiplik kontrolu
         if (!event.getUser().getUsername().equals(username)) {
-            throw new UnauthorizedAccessException("Bu etkinlige erisim yetkiniz yok.");
+            throw new UnauthorizedAccessException("Bu etkinliğe erişim yetkiniz yok.");
         }
 
         // Ayni etkinlige ayni dakika tekrari kontrolu
         if (reminderRepository.existsByEventAndRemindBeforeMinutes(
                 event, request.getRemindBeforeMinutes())) {
-            throw new BusinessException("Bu etkinlik icin " + request.getRemindBeforeMinutes()
-                    + " dakika oncesi hatirlatici zaten mevcut.");
+            throw new BusinessException("Bu etkinlik için " + request.getRemindBeforeMinutes()
+                    + " dakika öncesi hatırlatıcı zaten mevcut.");
         }
 
         Reminder reminder = Reminder.builder()
@@ -61,11 +61,11 @@ public class ReminderServiceImpl implements ReminderService {
     public void deleteReminder(Long reminderId, String username) {
         Reminder reminder = reminderRepository.findById(reminderId)
                 .orElseThrow(() -> new ResourceNotFoundException(
-                        "Hatirlatici bulunamadi: " + reminderId));
+                        "Hatırlatıcı bulunamadı: " + reminderId));
 
         // Sahiplik kontrolu (event sahibi mi?)
         if (!reminder.getEvent().getUser().getUsername().equals(username)) {
-            throw new UnauthorizedAccessException("Bu hatirlaticiya erisim yetkiniz yok.");
+            throw new UnauthorizedAccessException("Bu hatırlatıcıya erişim yetkiniz yok.");
         }
 
         reminderRepository.delete(reminder);
