@@ -6,7 +6,6 @@ import com.example.takvimapp.entity.Category;
 import com.example.takvimapp.entity.Event;
 import com.example.takvimapp.entity.User;
 import com.example.takvimapp.exception.ResourceNotFoundException;
-import com.example.takvimapp.exception.UnauthorizedAccessException;
 import com.example.takvimapp.mapper.EventMapper;
 import com.example.takvimapp.repository.CategoryRepository;
 import com.example.takvimapp.repository.EventRepository;
@@ -40,10 +39,8 @@ public class EventServiceImpl implements EventService {
 
     @Override
     @Transactional(readOnly = true)
-    public EventResponse findById(Long id) {
-        Event event = eventRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Etkinlik bulunamadı: " + id));
-        return EventMapper.toResponse(event);
+    public EventResponse findById(Long id, String username) {
+        return EventMapper.toResponse(findOwnedEvent(id, username));
     }
 
     @Override
@@ -86,10 +83,7 @@ public class EventServiceImpl implements EventService {
 
     @Override
     public EventResponse update(Long id, EventRequest request, String username) {
-        Event event = eventRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Etkinlik bulunamadı: " + id));
-
-        checkOwnership(event, username);
+        Event event = findOwnedEvent(id, username);
 
         event.setTitle(request.getTitle());
         event.setDescription(request.getDescription());
@@ -127,10 +121,7 @@ public class EventServiceImpl implements EventService {
 
     @Override
     public void delete(Long id, String username) {
-        Event event = eventRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Etkinlik bulunamadı: " + id));
-
-        checkOwnership(event, username);
+        Event event = findOwnedEvent(id, username);
         eventRepository.delete(event);
     }
 
@@ -143,10 +134,9 @@ public class EventServiceImpl implements EventService {
                 .collect(Collectors.toList());
     }
 
-    private void checkOwnership(Event event, String username) {
-        if (!event.getUser().getUsername().equals(username)) {
-            throw new UnauthorizedAccessException(
-                    "Bu etkinliğe erişim yetkiniz yok.");
-        }
+    // Baskasinin etkinligi, hic var olmayan etkinlikle ayni cevabi alir
+    private Event findOwnedEvent(Long id, String username) {
+        return eventRepository.findByIdAndUser_Username(id, username)
+                .orElseThrow(() -> new ResourceNotFoundException("Etkinlik bulunamadı: " + id));
     }
 }

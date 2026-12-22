@@ -10,7 +10,7 @@ public interface EventService {
 
     List<EventResponse> findAllByCurrentUser(String username);
 
-    EventResponse findById(Long id);
+    EventResponse findById(Long id, String username);
 
     EventResponse save(EventRequest request, String username);
 

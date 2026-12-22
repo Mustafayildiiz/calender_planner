@@ -81,7 +81,7 @@ public class EventController {
 
     @GetMapping("/{id}")
     public String showEventDetail(@PathVariable Long id, Model model, Principal principal) {
-        EventResponse event = eventService.findById(id);
+        EventResponse event = eventService.findById(id, principal.getName());
         List<CategoryResponse> categories = categoryService.findAllByCurrentUser(principal.getName());
         model.addAttribute("event", event);
         model.addAttribute("categories", categories);
@@ -90,7 +90,7 @@ public class EventController {
 
     @GetMapping("/{id}/edit")
     public String showEditForm(@PathVariable Long id, Model model, Principal principal) {
-        EventResponse event = eventService.findById(id);
+        EventResponse event = eventService.findById(id, principal.getName());
         List<CategoryResponse> categories = categoryService.findAllByCurrentUser(principal.getName());
 
         EventRequest request = new EventRequest();
